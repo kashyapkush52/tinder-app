@@ -81,7 +81,13 @@ export async function likeUser(toUserId: string) {
   });
 
   if (likeError) {
-    throw new Error("Failed to create like");
+    if (likeError.code === "23505") {
+      // User already liked this person, proceed as success
+      console.log("User already liked this person");
+    } else {
+      console.error("Error creating like:", likeError);
+      throw new Error(`Failed to create like: ${likeError.message}`);
+    }
   }
 
   const { data: existingLike, error: checkError } = await supabase

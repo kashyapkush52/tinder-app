@@ -59,7 +59,11 @@ export default function MatchesPage() {
 
   function handleCloseMatchNotification() {}
 
-  function handleStartChat() {}
+  function handleStartChat() {
+    if (matchedUser) {
+      router.push(`/chat/${matchedUser.id}`);
+    }
+  }
 
   if (loading) {
     return (

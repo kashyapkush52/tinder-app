@@ -1,4 +1,5 @@
 import { UserProfile } from "@/app/profile/page";
+import { isValidUrl } from "@/lib/helpers/is-valid-url";
 import { useEffect, useState } from "react";
 
 interface MatchNotificationProps {
@@ -43,7 +44,11 @@ export default function MatchNotification({
         <div className="flex items-start space-x-4">
           <div className="relative w-16 h-16 rounded-full overflow-hidden flex-shrink-0">
             <img
-              src={match.avatar_url}
+              src={
+                match.avatar_url && isValidUrl(match.avatar_url)
+                  ? match.avatar_url
+                  : "/default-avatar.png"
+              }
               alt={match.full_name}
               className="w-full h-full object-cover"
             />
